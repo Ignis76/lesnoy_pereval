@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Домики - Lesnoy Pereval</title>
+<link rel="icon" href="assets/summit.webp">
+<link rel="stylesheet" href="style.css?v=bbc8cac9c39d">
+<script src="site.js?v=39467627d08a" defer></script>
+<link rel="stylesheet" href="assets/main.css?v=13515c27cc6d"><link rel="stylesheet" href="assets/header.css?v=a0f9f5d0e762"><link rel="stylesheet" href="assets/shell.css?v=91ee5f670043">
+<link rel="stylesheet" href="assets/houses.css?v=9bd3e674b583">
+</head>
+<body id="top" class="cinema shell-page lodge-list">
+<svg width="0" height="0" style="position:absolute"><symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H22M13 3L22 12L13 21" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol></svg>
+<header class="mast">
+  <div class="mast-side">
+    <button id="menu" aria-label="Меню" aria-haspopup="dialog" aria-controls="nav"><i aria-hidden="true"></i><span>Меню</span></button>
+    <a class="section-link" href="houses.html">Домики</a>
+  </div>
+  <a class="brand" aria-label="Lesnoy Pereval - главная" href="index.html"><img src="assets/summit.webp" alt="Lesnoy Pereval"></a>
+  <div class="mast-side">
+    <a class="section-link" href="guide.html">Гостям</a>
+    <a class="reserve-link" href="booking.html">Забронировать <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</header>
+<main>
+  <h1 class="lodge-list-label">Домики в горах Алматы</h1>
+  <section class="room-cover cabin-pair" aria-label="Выберите домик">
+    <a class="cabin" id="pine" href="pine.html">
+      <img src="assets/af-outside.webp" alt="" fetchpriority="high">
+      <div class="cabin-copy">
+        <span class="cabin-mark"><svg viewBox="0 0 46 41" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 36 23 2l21 34H2Zm7 0L23 12l14 24M23 12v24M15 26h16M0 39h46"/></svg></span>
+        <h2>A-frame</h2>
+        <div class="cabin-facts"><span>24 м²</span><span>2 гостя</span><span>49 000 ₸ за ночь</span></div>
+        <span class="shell-text-link">О домике <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </div>
+    </a>
+    <a class="cabin" id="dawn" href="dawn.html">
+      <img src="assets/valley.png" alt="" fetchpriority="high">
+      <div class="cabin-copy">
+        <span class="cabin-mark"><svg viewBox="0 0 46 41" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 36V23a20 20 0 0 1 40 0v13H3Zm5 0V23a15 15 0 0 1 30 0v13M23 8v28M8 23h30M0 39h46"/></svg></span>
+        <h2>Shell House</h2>
+        <div class="cabin-facts"><span>28 м²</span><span>2 гостя</span><span>55 000 ₸ за ночь</span></div>
+        <span class="shell-text-link">О домике <svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </div>
+    </a>
+    <canvas aria-hidden="true"></canvas>
+    <a class="compare-jump" href="#compare"><svg aria-hidden="true"><use href="#arrow"/></svg>Сравнить домики</a>
+  </section>
+  <section class="comparison shell-wrap" id="compare" aria-labelledby="compare-heading">
+    <h2 id="compare-heading">Сравнить домики</h2>
+    <div class="shared-stay">
+      <span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="15" r="7"/><path d="M5 39v-2a13 12 0 0 1 26 0v2M30 9a7 7 0 0 1 0 13m2 4q11 1 11 13"/></svg>2 гостя</span>
+      <span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 36V15m38 21V23M5 31h38M9 23h28a6 6 0 0 1 6 6v2H5v-5a3 3 0 0 1 3-3h18m-16-9h13a4 4 0 0 1 4 4v5H10zM5 36v4m38-4v4"/></svg>Двуспальная кровать</span>
+      <span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 4 15h11l2-9M9 30l-3 9m14-9 3 9m10-24 4 15h6l2-9m-8 9-3 9m9-9 3 9M23 27h10m-5 0v12M6 40h39"/></svg>Своя терраса</span>
+      <span><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M38 42V11a7 7 0 0 0-14 0v4m-9 7a9 9 0 0 1 18 0zM16 28l-1 2m7-2-1 2m7-2-1 2m5-2-1 2M14 35l-1 2m8-2-1 2m7-2-1 2m6-2-1 2M9 42h33"/></svg>Душ и санузел</span>
+    </div>
+    <div class="stay-pair">
+      <section class="stay-choice" aria-labelledby="name-pine">
+        <a class="stay-photo" href="pine.html">
+          <img src="assets/af-inside.webp" alt="" loading="lazy">
+          <h3 id="name-pine">A-frame</h3>
+          <span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <dl>
+          <div><dt>Вид из окна</dt><dd>Еловый лес</dd></div>
+          <div><dt>Площадь</dt><dd>24 м²</dd></div>
+        </dl>
+        <div class="stay-rate">
+          <div>49 000 ₸ <small>за ночь</small></div>
+          <a class="shell-button" href="booking.html?house=pine" aria-label="Выбрать даты для A-frame">Выбрать даты <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="stay-choice" aria-labelledby="name-dawn">
+        <a class="stay-photo" href="dawn.html">
+          <img src="assets/sunrise.png" alt="" loading="lazy">
+          <h3 id="name-dawn">Shell House</h3>
+          <span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>
+        <dl>
+          <div><dt>Вид из окна</dt><dd>Горы и долина</dd></div>
+          <div><dt>Площадь</dt><dd>28 м²</dd></div>
+        </dl>
+        <div class="stay-rate">
+          <div>55 000 ₸ <small>за ночь</small></div>
+          <a class="shell-button" href="booking.html?house=dawn" aria-label="Выбрать даты для Shell House">Выбрать даты <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+    </div>
+    <p class="shell-disclaimer">Домики и цены приведены для примера. На сайте можно оформить тестовую бронь. Для поездки <a href="contacts.html">свяжитесь с администратором</a>.</p>
+  </section>
+</main><footer><h2>Lesnoy Pereval</h2><div class="links"><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="booking.html">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></div><p>Алматы, Казахстан</p><a href="https://www.instagram.com/lesnoy_pereval/" target="_blank" rel="noopener">Instagram @lesnoy_pereval ↗</a><a class="circle" href="#top" aria-label="Наверх"><svg><use href="#arrow"/></svg></a></footer>
+<dialog id="nav" aria-label="Меню"><button class="close" aria-label="Закрыть">×</button><nav><a href="index.html">Главная</a><a href="houses.html">Домики</a><a href="booking.html">Бронирование</a><a href="guide.html">Гостям</a><a href="contacts.html">Контакты</a></nav><img src="assets/pine.jpg" alt=""></dialog></body></html>

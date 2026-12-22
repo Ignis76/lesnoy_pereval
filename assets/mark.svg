@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" fill="white">
+<path fill="none" stroke="white" stroke-width="1.5" d="M36 49 72 22 81 28M63 47 105 4 146 45M126 25 134 20 164 45"/>
+<path d="M105 4 91 25 102 14 88 39 105 16 114 23ZM72 22 60 39 71 28 75 33ZM134 20 138 31 133 26 130 30ZM1 70Q49 50 89 67Q49 54 1 70M199 65Q163 46 118 53C72 62 167 65 67 78C181 72 86 58 123 55Q165 48 199 65"/>
+<path id="pine" d="M39 26q-1 10-6 12l5-1q-2 6-9 8l9-2q-3 6-11 8l11-2q-3 6-13 8l13-2v7h2v-7l12 2q-8-2-12-8l10 2q-7-2-10-8l8 2q-6-2-8-8l5 1q-4-2-6-12"/>
+<use href="#pine" transform="translate(132 -7)"/><use href="#pine" transform="translate(-9 17) scale(.76)"/>
+</svg>

@@ -1,0 +1,160 @@
+.mountain-story {
+  --sand:#edcda2;
+  background:linear-gradient(120deg,#0b1917f5,#0c211bcb 62%,#0b1614e8),url(forest.jpg) center top / 100% auto no-repeat,#10201b;
+  color:#fffaee;
+  overflow:clip;
+  padding-bottom:clamp(60px,8vw,144px);
+  margin-bottom:clamp(56px,7vw,128px);
+}
+.pass-intro {
+  position:relative; display:grid; grid-template-columns: .84fr 1fr;
+  align-items:center; gap:8%; width:min(82%,1500px); margin:auto;
+  padding-block:clamp(85px,8vw,160px) clamp(110px,10vw,190px);
+}
+.pass-label::before { content:''; width:clamp(18px,2vw,37px); height:1px; background:currentColor }
+.pass-label { display:flex; align-items:center; gap:14px; color:var(--sand); font:500 clamp(11px,.87vw,16px) Manrope; letter-spacing:.21em; text-transform:uppercase }
+.cinema main .mountain-story h2 { color:var(--sand); font-size:clamp(60px,7vw,145px); line-height:.99; margin: .3em 0; letter-spacing:-.045em }
+.cinema main .mountain-story p:not(.location,.title p) { font:500 clamp(15px,1.19vw,22px)/1.75 Manrope; color:#eeeae0; max-width:36ch; margin:0 }
+.pass-link {
+  display:inline-flex; align-items:center; gap:24px; padding:10px 0;
+  color:var(--sand); font:600 clamp(14px,1.02vw,19px) Manrope;
+  border-bottom:1px solid #edcda27d; margin-top:clamp(18px,2vw,42px);
+}
+.pass-link svg { rotate:-45deg; width:1.25em; height:1.25em }
+.pass-link:hover { border-color:currentColor }
+.pass-views { position:relative; width:94%; justify-self:end }
+.pass-arch,.pass-trail { overflow:hidden; outline:1px solid #e6c1949e; outline-offset:clamp(6px,.72vw,14px) }
+.pass-arch { aspect-ratio:.94; border-radius:50% 50% 4px 4px / 47% 47% 4px 4px }
+.pass-views img { display:block; width:100%; height:100%; object-fit:cover }
+.pass-trail {
+  position:absolute; width:39%; aspect-ratio:.79; bottom:-7%; left:-18%;
+  box-shadow:0 18px 42px #04100da8; border:5px solid #12231f;
+  border-radius:4px; outline-offset:-5px; outline-color:#e6c19480;
+}
+.pass-day {
+  width:min(92%,1920px); margin:auto; position:relative; isolation:isolate; overflow:clip;
+  height:clamp(570px,84svh,1050px); border-radius:6px; background:#12241f;
+}
+.pass-scene,.pass-scene::after,.pass-scene img { position:absolute; inset:0; width:100%; height:100% }
+.pass-scene { overflow:clip; display:flex; align-items:center; padding:0 6% 4%; isolation:isolate }
+.pass-scene img { z-index:-2; object-fit:cover }
+.pass-scene::after { content:''; z-index:-1; background:linear-gradient(90deg,#071611ed, #081711a1 30%,transparent 70%),linear-gradient(transparent 64%,#06140ee0) }
+.pass-scene[aria-hidden=true] { opacity:0; visibility:hidden }
+.cinema main .pass-caption h2 { color:#fff7e8; font-size:clamp(46px,5.2vw,105px); margin:.42em 0 }
+.pass-times {
+  position:absolute; inset:auto 6% 6%; display:grid; grid-template-columns:repeat(3,1fr);
+  border-top:1px solid #f3d8b978;
+}
+.pass-times button { color:#f1eade; position:relative; padding:20px 0 0; font:600 clamp(12px,1vw,18px) Manrope; letter-spacing:.12em }
+.pass-times svg { width:2em; height:2em }
+.pass-times button::before { content:''; position:absolute; inset:-2px 0 auto; height:3px; background:var(--sand); scale:0 1 }
+.pass-times button[aria-pressed=true]::before { scale:1 }
+.pass-times button:is(:hover,[aria-pressed=true]) { color:var(--sand) }
+.mountain-story :focus-visible { outline:2px solid var(--sand); outline-offset:5px }
+@media(prefers-reduced-motion:no-preference) {
+  .pass-scene { transition:opacity .65s, visibility .65s }
+  .pass-scene[aria-hidden=false] { z-index:1 }
+  .pass-times { z-index:2 }
+  .pass-scene[aria-hidden=false] img { animation:pass-zoom 5s ease-out both }
+  .pass-scene[aria-hidden=false] .pass-caption { animation:pass-rise .8s var(--curve) both }
+
+  .pass-link svg { transition:translate .45s var(--curve) }
+  .pass-link:hover svg { translate:5px -5px }
+  @keyframes pass-rise { from { opacity:0; translate:0 28px } }
+  @keyframes pass-zoom { from { transform:scale(1.12) } }
+  @supports (animation-timeline:view()) {
+    .pass-copy,.pass-arch,.pass-trail { animation:pass-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 48% }
+    .pass-arch { animation-name:pass-open; animation-range:entry 0% entry 65% }
+    .pass-trail { animation-name:pass-drift; animation-range:entry 0% exit 100% }
+
+    @keyframes pass-open { from { clip-path:inset(25% 12% 0 round 50% 50% 0 0); opacity:.35 } to { clip-path:inset(-5% round 0) } }
+    @keyframes pass-drift { from { translate:0 14% } to { translate:0 -16% } }
+
+  }
+}
+@media(max-width:760px) {
+  .mountain-story { background-size:cover }
+  .pass-intro { width:86%; grid-template-columns:1fr; padding-block:64px 88px; gap:42px }
+  .pass-views { width:81%; margin-right:2% }
+  .pass-trail { width:46%; left:-21% }
+  .cinema main .pass-intro h2 { font-size:clamp(42px,10.3vw,69px); margin:20px 0 }
+  .pass-intro br { display:none }
+  .pass-day { width:100%; height:clamp(625px,89svh,790px); border-radius:0 }
+  .pass-scene { align-items:end; padding:0 7% 112px }
+  .pass-scene::after { background:linear-gradient(#0f211c42,transparent 17%,#091411b8 49%,#0b1b17 99%) }
+  .pass-times button { gap:7px; font-size:11px; letter-spacing:.06em }
+  .cinema main .pass-caption h2 { font-size:clamp(35px,9vw,60px) }
+  .mountain-story { padding-bottom:0 }
+}
+#pass-title { scroll-margin-top:clamp(171px,17vw,330px) }
+.pass-scene { scroll-margin-top:76px }
+@media(max-width:760px) { #pass-title { scroll-margin-top:116px } }
+
+/* Trail and daylight */
+.pass-route {
+  position:absolute; width:126%; left:-13%; bottom:-4%; height:auto;
+  color:#dfbf88; opacity:.58; pointer-events:none;
+}
+.pass-copy { position:relative }
+.pass-views { isolation:isolate }
+.pass-times { --rise:clamp(32px,4vw,68px); z-index:2; border:0 }
+.pass-times .sun-track {
+  position:absolute; width:100%; height:var(--rise); bottom:100%; left:0;
+  color:#ffda9c; pointer-events:none; overflow:visible;
+}
+.sun-past { stroke-dasharray:1; stroke-dashoffset:var(--arc,1) }
+.sun-point {
+  width:12px; height:12px; border-radius:50%; background:#fff1b9; position:absolute;
+  left:var(--sun-x,5%); top:calc(-1 * var(--rise) + var(--rise) * var(--sun-frac, .8));
+  translate:-50% -50%; box-shadow:0 0 8px 2px #ffc978aa,0 0 32px 10px #ff9a4066;
+  pointer-events:none;
+}
+.sun-point::before { content:''; position:absolute; inset:-5px; border:1px solid #ffdda280; border-radius:50% }
+.pass-times button::before { display:none }
+.pass-times button { padding:10px 0; opacity:.72 }
+.pass-times button:is([aria-pressed=true],:hover,:focus-visible) { opacity:1 }
+.pass-times button[aria-pressed=true] svg { filter:drop-shadow(0 0 6px #ffba5caa) }
+.pass-scene { padding-bottom:7% }
+.pass-scene::after { background:linear-gradient(90deg,#071611ed,#08171197 35%,transparent 75%),linear-gradient(transparent 53%,#06140ef5) }
+@media(prefers-reduced-motion:no-preference) {
+  .route-ink { stroke-dasharray:1; stroke-dashoffset:var(--route,1) }
+  .route-pulse { transform-origin:352px 95px; animation:echo 2.7s ease-out infinite }
+  @keyframes echo { from { scale:.5 } to { scale:2; opacity:0 } }
+  .pass-arch img { scale:1.11; translate:0 var(--drift,0%) }
+  .pass-trail img { scale:1.14; translate:0 calc(-1 * var(--drift,0%)) }
+  .pass-times button svg { transition:transform .65s var(--curve) }
+  .pass-times button[aria-pressed=true] svg { transform:scale(1.17) }
+  .pass-scene[aria-hidden=true] .pass-caption { opacity:0; transition:opacity .2s }
+  .pass-scene[aria-hidden=false] .pass-caption { animation:none }
+  .pass-scene[aria-hidden=false] .pass-caption>* { animation:pass-rise .65s var(--curve) both }
+  .pass-caption h2 { animation-delay:.06s!important }
+  .pass-caption p { animation-delay:.12s!important }
+  .pass-caption a { animation-delay:.18s!important }
+  @supports(animation-timeline:view()) {
+    #pass-title span { display:inline-block; animation:peak linear both; animation-timeline:view(); animation-range:entry 0% entry 100% }
+    @keyframes peak { from { clip-path:inset(100% 0 0); translate:0 24px } to { clip-path:inset(-20%) } }
+  }
+}
+@media(min-height:600px) and (prefers-reduced-motion:no-preference) {
+  .mountain-story { padding-bottom:0 }
+  .day-track { height:240svh }
+  .pass-day {
+    position:sticky; top:0; height:100svh; width:100%; border-radius:0;
+    clip-path:inset(0 var(--inset,0%) round var(--radius,0px));
+  }
+  .pass-scene { padding-inline:9vw }
+  .pass-scene img { scale:1.066; translate:var(--pan,0%) 0 }
+  .pass-times { inset:auto 9vw 5% }
+}
+@media(max-width:760px) {
+  .pass-route { bottom:-1%; width:160%; left:-26% }
+  .pass-scene { padding:0 7% 145px }
+  .pass-times { left:6%; right:6%; bottom:4% }
+  .pass-scene::after { background:linear-gradient(#0f211c40,transparent 16%,#091411b5 44%,#0b1b17 99%) }
+  .sun-point { width:9px; height:9px }
+}
+@media(max-height:700px) {
+  .pass-times { bottom:3%; --rise:28px }
+  .pass-scene { padding-bottom:92px }
+  .pass-caption .pass-link { margin-top:10px }
+}
