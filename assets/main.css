@@ -7,7 +7,7 @@
 .cinema .title{top:24.8%;text-transform:uppercase}
 .cinema .title h1{font:normal min(5.8vw,9.4svh)/1.18 Tenor;letter-spacing:.24em;padding-left:.24em}
 .cinema .title p{font:normal min(1.58vw,2.6svh) Manrope;letter-spacing:.37em;margin:1.8svh 0 0}
-.location{position:absolute;width:100%;top:103svh;margin:0;text-transform:uppercase;font:600 2.1vw/1.2 Manrope;letter-spacing:.02em;text-shadow:0 1px 14px #000b}
+.location{position:absolute;width:100%;top:103svh;margin:0;text-transform:uppercase;font:600 2.1vw/1.2 Manrope;letter-spacing:.02em}
 .facts{position:absolute;bottom:4svh;left:10vw;right:10vw;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .facts div{display:grid;align-items:end;position:relative;aspect-ratio:1;backdrop-filter:blur(32px);background:linear-gradient(160deg,#47331f55,#d2c7c048);border:1px solid #fff2;border-radius:10px;padding:8% 0;font-size:clamp(11px,1.04vw,18px)}
 .facts strong{position:absolute;font:normal 3.6vw Plex;top:45%;left:50%;translate:-50% -50%;white-space:nowrap}

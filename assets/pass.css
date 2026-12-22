@@ -23,10 +23,11 @@
 .pass-link svg { rotate:-45deg; width:1.25em; height:1.25em }
 .pass-link:hover { border-color:currentColor }
 .pass-views { position:relative; width:94%; justify-self:end }
-.pass-arch,.pass-trail { overflow:hidden; outline:1px solid #e6c1949e; outline-offset:clamp(6px,.72vw,14px) }
+.pass-arch,.pass-peaks { overflow:hidden; outline:1px solid #e6c1949e; outline-offset:clamp(6px,.72vw,14px) }
 .pass-arch { aspect-ratio:.94; border-radius:50% 50% 4px 4px / 47% 47% 4px 4px }
+.pass-views .pass-peaks img { object-position:10% center; scale:1.65; transform-origin:50% 42% }
 .pass-views img { display:block; width:100%; height:100%; object-fit:cover }
-.pass-trail {
+.pass-peaks {
   position:absolute; width:39%; aspect-ratio:.79; bottom:-7%; left:-18%;
   box-shadow:0 18px 42px #04100da8; border:5px solid #12231f;
   border-radius:4px; outline-offset:-5px; outline-color:#e6c19480;
@@ -63,9 +64,9 @@
   @keyframes pass-rise { from { opacity:0; translate:0 28px } }
   @keyframes pass-zoom { from { transform:scale(1.12) } }
   @supports (animation-timeline:view()) {
-    .pass-copy,.pass-arch,.pass-trail { animation:pass-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 48% }
+    .pass-copy,.pass-arch,.pass-peaks { animation:pass-rise linear both; animation-timeline:view(); animation-range:entry 0% entry 48% }
     .pass-arch { animation-name:pass-open; animation-range:entry 0% entry 65% }
-    .pass-trail { animation-name:pass-drift; animation-range:entry 0% exit 100% }
+    .pass-peaks { animation-name:pass-drift; animation-range:entry 0% exit 100% }
 
     @keyframes pass-open { from { clip-path:inset(25% 12% 0 round 50% 50% 0 0); opacity:.35 } to { clip-path:inset(-5% round 0) } }
     @keyframes pass-drift { from { translate:0 14% } to { translate:0 -16% } }
@@ -76,7 +77,7 @@
   .mountain-story { background-size:cover }
   .pass-intro { width:86%; grid-template-columns:1fr; padding-block:64px 88px; gap:42px }
   .pass-views { width:81%; margin-right:2% }
-  .pass-trail { width:46%; left:-21% }
+  .pass-peaks { width:46%; left:-21% }
   .cinema main .pass-intro h2 { font-size:clamp(42px,10.3vw,69px); margin:20px 0 }
   .pass-intro br { display:none }
   .pass-day { width:100%; height:clamp(625px,89svh,790px); border-radius:0 }
@@ -90,11 +91,7 @@
 .pass-scene { scroll-margin-top:76px }
 @media(max-width:760px) { #pass-title { scroll-margin-top:116px } }
 
-/* Trail and daylight */
-.pass-route {
-  position:absolute; width:126%; left:-13%; bottom:-4%; height:auto;
-  color:#dfbf88; opacity:.58; pointer-events:none;
-}
+/* Daylight */
 .pass-copy { position:relative }
 .pass-views { isolation:isolate }
 .pass-times { --rise:clamp(32px,4vw,68px); z-index:2; border:0 }
@@ -102,7 +99,7 @@
   position:absolute; width:100%; height:var(--rise); bottom:100%; left:0;
   color:#ffda9c; pointer-events:none; overflow:visible;
 }
-.sun-past { stroke-dasharray:1; stroke-dashoffset:var(--arc,1) }
+.sun-past { clip-path:inset(-2px calc(100% - var(--sun-x,5%)) -2px -2px) view-box }
 .sun-point {
   width:12px; height:12px; border-radius:50%; background:#fff1b9; position:absolute;
   left:var(--sun-x,5%); top:calc(-1 * var(--rise) + var(--rise) * var(--sun-frac, .8));
@@ -117,11 +114,8 @@
 .pass-scene { padding-bottom:7% }
 .pass-scene::after { background:linear-gradient(90deg,#071611ed,#08171197 35%,transparent 75%),linear-gradient(transparent 53%,#06140ef5) }
 @media(prefers-reduced-motion:no-preference) {
-  .route-ink { stroke-dasharray:1; stroke-dashoffset:var(--route,1) }
-  .route-pulse { transform-origin:352px 95px; animation:echo 2.7s ease-out infinite }
-  @keyframes echo { from { scale:.5 } to { scale:2; opacity:0 } }
   .pass-arch img { scale:1.11; translate:0 var(--drift,0%) }
-  .pass-trail img { scale:1.14; translate:0 calc(-1 * var(--drift,0%)) }
+  .pass-peaks img { translate:0 calc(-1 * var(--drift,0%)) }
   .pass-times button svg { transition:transform .65s var(--curve) }
   .pass-times button[aria-pressed=true] svg { transform:scale(1.17) }
   .pass-scene[aria-hidden=true] .pass-caption { opacity:0; transition:opacity .2s }
@@ -137,7 +131,7 @@
 }
 @media(min-height:600px) and (prefers-reduced-motion:no-preference) {
   .mountain-story { padding-bottom:0 }
-  .day-track { height:240svh }
+  .day-track { height:212svh }
   .pass-day {
     position:sticky; top:0; height:100svh; width:100%; border-radius:0;
     clip-path:inset(0 var(--inset,0%) round var(--radius,0px));
@@ -147,7 +141,6 @@
   .pass-times { inset:auto 9vw 5% }
 }
 @media(max-width:760px) {
-  .pass-route { bottom:-1%; width:160%; left:-26% }
   .pass-scene { padding:0 7% 145px }
   .pass-times { left:6%; right:6%; bottom:4% }
   .pass-scene::after { background:linear-gradient(#0f211c40,transparent 16%,#091411b5 44%,#0b1b17 99%) }
@@ -157,4 +150,21 @@
   .pass-times { bottom:3%; --rise:28px }
   .pass-scene { padding-bottom:92px }
   .pass-caption .pass-link { margin-top:10px }
+}
+
+.pass-route {
+  position:absolute; bottom:0; left:50%; translate:-50% 0;
+  width:100vw; height:auto; color:#edc787; pointer-events:none;
+  z-index:1; overflow:visible;
+}
+.pass-dot { fill:none; filter:drop-shadow(0 0 4px #ffc66a99) }
+@media(max-width:760px) {
+  .pass-route { bottom:12px; stroke-width:2 }
+  .pass-dot circle:first-child { r:18px }
+  .pass-dot circle:last-child { r:10px }
+}
+@media(min-width:1700px) {
+  .pass-route { stroke-width:.65 }
+  .pass-dot circle:first-child { r:6px }
+  .pass-dot circle:last-child { r:3.5px }
 }

@@ -2,18 +2,16 @@ const $=selector=>document.querySelector(selector)
 const form=$('#stay'), house=$('#house'), guests=$('#guests'), error=$('[role=alert]')
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Almaty'}).format(new Date())
 let month=new Date(today.slice(0,7)+'-01T00:00Z')
-let rooms=[], busy=[], start='', end='', room, ready=false, page='plan'
+let rooms=[], start='', end='', room, ready=false, page='plan'
 const stamp=d=>d.toISOString().slice(0,10)
 const local=d=>d.split('-').reverse().join('.')
 const price=n=>n.toLocaleString('ru-RU')+' ₸'
 const nights=()=> (Date.parse(end)-Date.parse(start))/86400000
-const overlaps=(a,b)=>busy.some(x=>x.cabin===room.id&&a<x.departure&&b>x.arrival)
 const key='lesnoy-demo:'+new URL('.', location.href).pathname
 let mine=[]
 function refresh(){
  const items=JSON.parse(localStorage.getItem(key)||'[]')
  mine=Array.isArray(items)?items:[]
- busy=mine
  ready=true
 }
 function save(items){
@@ -50,7 +48,7 @@ function showMine(saved=false){
  list.replaceChildren()
  const message=document.createElement('p')
  message.className='fine'
- message.textContent=saved?'Тестовая бронь сохранена только в этом браузере.':mine.length?'Тестовые брони в этом браузере.':'У вас пока нет сохранённых бронирований.'
+ message.textContent=saved?'Тестовая бронь сохранена в этом браузере. Эти даты можно выбрать снова.':mine.length?'Тестовые брони в этом браузере.':'У вас пока нет сохранённых бронирований.'
  list.append(message)
  for(const item of mine){
   const line=document.createElement('div')
@@ -114,10 +112,7 @@ function choose(selected){
  $('#more').href=room.id+'.html'
  $('#view').textContent=room.view
  $('#info').textContent=room.area+' м²  /  До '+room.guests+' гостей  /  '+price(room.price)+' за ночь'
- if(start&&(!end||overlaps(start,end))){
-  if(end)error.textContent='Этот домик занят на выбранные даты.'
-  start=end=''
- }
+ if(start&&!end)start=''
  animate($('#caption'),0,28)
  if(switching)history.replaceState(null,'','booking.html?house='+room.id)
  draw()
@@ -141,8 +136,7 @@ function draw(){
   btn.textContent=date.getUTCDate()
   if(date.getUTCDate()===1)btn.style.gridColumnStart=(date.getUTCDay()+6)%7+1
   btn.setAttribute('aria-label',local(d))
-  const occupied=busy.some(x=>x.cabin===room.id&&x.arrival<=d&&x.departure>d)
-  btn.disabled=d<today||(!end&&start&&d>start?overlaps(start,d):occupied)
+  btn.disabled=d<today
   if(d===start||d===end)btn.className='chosen'
   else if(start&&d>start&&d<end)btn.className='range'
   if(d===today)btn.classList.add('today')
@@ -195,13 +189,6 @@ form.onsubmit=e=>{
  }
  try{
   refresh()
-  if(overlaps(start,end)){
-   start=end=''
-   setPage('plan')
-   draw()
-   error.textContent='На эти даты уже есть тестовая бронь в этом браузере.'
-   return
-  }
   const item={code:crypto.randomUUID(),name:room.name,cabin:room.id,
     arrival:start,departure:end,total:nights()*room.price,guests:Number(guests.value)}
   save([item,...mine])
@@ -230,8 +217,7 @@ async function init(){
  if(params.get('house')===room.id&&valid(a)&&valid(b)&&b>a&&a>=today){
   setGuests(Number(params.get('guests'))||2)
   month=new Date(a.slice(0,7)+'-01T00:00Z')
-  if(overlaps(a,b))error.textContent='Домик занят на выбранные даты. Выберите другие даты.'
-  else {start=a;end=b}
+  start=a;end=b
   history.replaceState(null,'','booking.html?house='+room.id)
  }
  draw()

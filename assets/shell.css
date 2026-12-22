@@ -506,7 +506,7 @@
 .shell-date-intro { text-shadow: 0 3px 18px #0009; }
 .shell-forest {
   background: linear-gradient(#0e1917,#0b1916cb 32%, #10211ecf),
-              url("path.jpg") center 57% / cover;
+              url("af-outside.webp") center 40% / cover;
 }
 .shell-page footer {
   background: linear-gradient(#0d1c19e6,#111e1cba),url("forest.jpg") center 25% / cover;

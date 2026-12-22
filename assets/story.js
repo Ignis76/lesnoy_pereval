@@ -51,6 +51,15 @@ const controls=[...story.querySelectorAll('.pass-times button')]
 const day=find('.pass-day')
 const track=find('.day-track')
 const intro=find('.pass-intro')
+const route=find('#pass-line')
+const routeLength=route.getTotalLength()
+const dot=find('.pass-dot')
+const ink=find('.pass-ink')
+function drawRoute(progress){
+ const point=route.getPointAtLength(progress*routeLength)
+ dot.setAttribute('transform','translate('+point.x+' '+point.y+')')
+ ink.setAttribute('stroke-dashoffset',1-progress)
+}
 const pin=matchMedia('(min-height:600px) and (prefers-reduced-motion:no-preference)')
 let active=0
 function setMoment(index){
@@ -63,10 +72,12 @@ function setMoment(index){
  })
 }
 function positionSun(p){
- const x=.05+p*.9
+ const x=.05+p*.9+.05*clamp(6*p-5)
  day.style.setProperty('--sun-x',x*100+'%')
  day.style.setProperty('--sun-frac',(69-268*x*(1-x))/70)
- day.style.setProperty('--arc',1-x)
+}
+function momentProgress(index){
+ return index===2?1:(index+.5)/3
 }
 function updateStory(){
  const bounds=track.getBoundingClientRect()
@@ -75,12 +86,14 @@ function updateStory(){
   const view=intro.getBoundingClientRect()
   if(view.top<vh&&view.bottom>0){
    const f=clamp((vh-view.top)/(vh+view.height))
-   intro.style.setProperty('--route',1-clamp((f-.23)*2.3))
+   const center=view.bottom-find('.pass-route').getBoundingClientRect().height/2
+   drawRoute(clamp((vh-center)/Math.max(1,vh-topbar.offsetHeight)))
    intro.style.setProperty('--drift',(f-.5)*14+'%')
   }
  }
+ if(still.matches)drawRoute(.35)
  if(!pin.matches){
-  positionSun((active+.5)/3)
+  positionSun(momentProgress(active))
   return
  }
  if(bounds.top>vh||bounds.bottom<0)return
@@ -98,11 +111,11 @@ function updateStory(){
 function selectMoment(index){
  if(pin.matches){
   const bounds=track.getBoundingClientRect()
-  const y=scrollY+bounds.top+(bounds.height-day.offsetHeight)*(index+.5)/3
-  window.scrollTo({top:y,behavior:'instant'})
+  const y=scrollY+bounds.top+(bounds.height-day.offsetHeight)*momentProgress(index)
+  window.scrollTo({top:Math.ceil(y),behavior:'instant'})
  }
  setMoment(index)
- positionSun((index+.5)/3)
+ positionSun(momentProgress(index))
 }
 render()
 controls.forEach((button,i)=>{

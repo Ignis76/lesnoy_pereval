@@ -98,7 +98,10 @@ header.scrolled,.inner header{background:#192724f5;padding-block:14px;backdrop-f
 #nav{position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;padding:0;overflow:auto}
 #nav[open]{display:grid;grid-template-columns:55% 45%;align-items:center;animation:unfold .72s cubic-bezier(.2,.8,.2,1)}
 #nav img{width:100%;height:100dvh;object-fit:cover}
-#nav .close{top:3vw;left:5%;font-size:44px}
+#nav .close{top:3vw;left:5%;font-size:44px;letter-spacing:0;border-radius:50%;-webkit-tap-highlight-color:transparent}
+#nav .close:focus:not(:focus-visible){outline:none}
+#nav .close:focus-visible{outline:2px solid #e8c99e;outline-offset:2px}
+#nav .close:hover{color:#e8c99e;background:#e8c99e14}
 #nav.leaving{animation:fold .44s ease-in}
 nav{margin:80px 6vw;gap:0;font-size:4.5vw;counter-reset:row}
 nav a{display:flex;align-items:center;gap:2vw;padding:1.3vw 0;border-bottom:1px solid #ffffff40;transition:.5s;animation:up .7s .2s both}
